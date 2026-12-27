@@ -1,9 +1,15 @@
-# Delivery complaint desk
-Run: `pip install -r requirements.txt` then `streamlit run app.py`
-Test: `pip install pytest` then `pytest`
+# Dellivery NDR agent
+Run: `pip install -r requirements.txt` then `uvicorn app:app`
+Env: `EVAL_MODE=1` (test hooks), `OPS_TOKEN`, `TMS_API_KEY` (optional).
+Pages: `/` customer chat, `/ops` console. Test: `pip install pytest && pytest`
 
-Flow: message -> keyword rules (agent.py) -> reply, or hand over to a person.
-Limits: keywords miss spelling variants and mixed issues (first match wins).
-No live order lookup. If ANTHROPIC_API_KEY is set, AI labels only messages the rules cannot. Replies stay fixed templates.
-AI use: an AI assistant (Claude) drafted the starter code. Add what you changed and checked.
-https://delivery-complaint-support-agent-55naesqg3nsapxrvsvcfcb.streamlit.app/
+Polling: ops console button. One automatic reminder after `REMIND_MINUTES` (default 30).
+The ₹ figure is an estimate: ₹150 per resolved shipment, not a confirmed delivery.
+
+## Status
+Tested only against a fake TMS. Conversations live in memory and are lost on restart.
+Not built: webhook intake, LLM understanding, eval on the 300 samples, per-brand config, voice.
+The agent is rule-based and will miss free-form phrasing.
+
+## AI use
+Claude wrote this code and these documents. Add here what you checked and changed.
